@@ -45,6 +45,7 @@ Recommends:     slurp
 Recommends:     wf-recorder
 Recommends:     ffmpeg-free
 Recommends:     bsdtar
+Recommends:     7zip
 Recommends:     bsdcat
 Recommends:     wtype
 Recommends:     glib2

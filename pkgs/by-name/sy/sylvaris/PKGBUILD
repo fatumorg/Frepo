@@ -30,6 +30,7 @@ optdepends=(
   'ffmpeg: recordings that upload everywhere'
   'udisks2: mounting drives in SylFiles'
   'libarchive: SylArchive'
+  '7zip: SylArchive, 7z archives with a password'
   'wtype: replying from SylIsland'
   'glib2: locking when logind asks (gdbus)'
   'git: installing plugins from git'

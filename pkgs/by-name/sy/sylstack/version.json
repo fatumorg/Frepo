@@ -7,11 +7,11 @@
   "subdir": "stack",
   "smoke": "sylstack --version",
   "stable": {
-    "tag": "v1.10.0",
-    "version": "1.1.3",
-    "hash": "sha256-oBfY2PrC/JEKpLu4SH4uo6k6RALgzvID7ImIBvpc3K4=",
-    "sha256": "6dc5cc1ae44c5056756977689cc61a2beae66b1b4bbaa4ac06d87e9d95132591",
-    "subhash": "sha256-DSULqr15GXkgdO6r6I/yl0ARgVp7d5+DSRi2cUmKWDw="
+    "tag": "v1.11.0",
+    "version": "1.2.0",
+    "hash": "sha256-abITMQ1UcBqt6ISFfcbWA/Ldp0U08agY3GQRtLtUwj8=",
+    "sha256": "7ad84f1aa2c0dbd1c39ea322395b7b37d74ba8eb0433bc2b23799b9577629829",
+    "subhash": "sha256-IyABuxfcc3MKnEl5qL7TxtujRyHEcUN0GzFHEgTtSec="
   },
   "beta": null
 }
