@@ -37,6 +37,8 @@ jobs:
   nix:
     name: nix flake check
     runs-on: ubuntu-latest
+    env:
+      FREPO_BASE_URL: ${{ vars.FREPO_BASE_URL }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -48,11 +50,13 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
       - name: Run flake check
-        run: nix flake check
+        run: |
+          read -r base key < <(python3 -I -c 'import sys; sys.path.insert(0, "scripts"); import frepo; print(frepo.BASE_URL, frepo.NIX_KEY)')
+          nix flake check --extra-substituters "$base/nix" --extra-trusted-public-keys "$key"
 
   plan:
     name: plan builds
-    needs: [test, nix]
+    needs: test
     runs-on: ubuntu-latest
     outputs:
       matrix0: ${{ steps.matrix.outputs.matrix0 }}
@@ -94,8 +98,8 @@ jobs:
 
   release:
     name: publish release assets
-    needs: [plan, build-base, build-dependent]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.plan.outputs.count0 != '0' || needs.plan.outputs.count1 != '0') }}
+    needs: [nix, plan, build-base, build-dependent]
+    if: ${{ !cancelled() && needs.nix.result == 'success' && needs.plan.result == 'success' && (needs.plan.outputs.count0 != '0' || needs.plan.outputs.count1 != '0') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
