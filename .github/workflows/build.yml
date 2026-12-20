@@ -58,6 +58,8 @@ jobs:
           name: dist-${{ matrix.target }}-${{ matrix.needs }}
           path: out/deps
       - name: Build native package
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/build.sh out
       - name: Smoke test installed package
         run: bash scripts/smoke.sh out
