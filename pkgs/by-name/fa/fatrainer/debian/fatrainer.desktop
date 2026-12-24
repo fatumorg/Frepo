@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FaTrainer
+GenericName=Dying Light trainer
+Comment=Play Dying Light with FaTrainer
+Exec=fatrainer
+Icon=fatrainer
+Categories=Game;
+Keywords=Dying Light;trainer;cheats;
+StartupWMClass=fatrainer

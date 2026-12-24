@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	sed -i 's/installer_newer ? installer : ReleaseInfo{}/ReleaseInfo{}/' installer/ui.h
+	grep -q 'installer_update = ReleaseInfo{};' installer/ui.h
+	gcc -O2 -D_GLFW_X11 -D_DEFAULT_SOURCE -Ithird_party/glfw/include -c third_party/glfw/src/*.c
+	g++ -O2 -std=c++17 -o fatrainer installer/main_linux.cpp third_party/imgui/imgui*.cpp third_party/imgui/backends/imgui_impl_glfw.cpp third_party/imgui/backends/imgui_impl_opengl3.cpp *.o -Ithird_party/imgui -Isrc -Iinstaller -Ithird_party/glfw/include -DGLFW_INCLUDE_NONE -DIMGUI_DISABLE_DEMO_WINDOWS -DIMGUI_DISABLE_DEBUG_TOOLS -ldl -lpthread -lm
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -Dm755 fatrainer debian/fatrainer/usr/bin/fatrainer
+	install -Dm644 installer/icon.png debian/fatrainer/usr/share/icons/hicolor/256x256/apps/fatrainer.png
+	install -Dm644 debian/fatrainer.desktop debian/fatrainer/usr/share/applications/fatrainer.desktop

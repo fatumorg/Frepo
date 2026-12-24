@@ -1,0 +1,28 @@
+pkgname=fatrainer
+version=@pkgver@
+revision=1
+archs="x86_64"
+makedepends="libX11-devel libXcursor-devel libXext-devel libXfixes-devel libXi-devel libXinerama-devel libXrandr-devel libXrender-devel"
+depends="libglvnd libX11 libXcursor libXext libXi libXinerama libXrandr libXrender curl"
+short_desc="FaTrainer launcher: in-game trainer for Dying Light through Proton"
+maintainer="@maintainer@"
+license="MIT"
+homepage="https://github.com/fatumorg/FaTrainer"
+distfiles="@url@"
+checksum=@sha256@
+wrksrc="@srcdir@"
+
+do_build() {
+	sed -i 's/installer_newer ? installer : ReleaseInfo{}/ReleaseInfo{}/' installer/ui.h
+	grep -q 'installer_update = ReleaseInfo{};' installer/ui.h
+	gcc -O2 -D_GLFW_X11 -D_DEFAULT_SOURCE -Ithird_party/glfw/include -c third_party/glfw/src/*.c
+	g++ -O2 -std=c++17 -o fatrainer installer/main_linux.cpp third_party/imgui/imgui*.cpp third_party/imgui/backends/imgui_impl_glfw.cpp third_party/imgui/backends/imgui_impl_opengl3.cpp *.o -Ithird_party/imgui -Isrc -Iinstaller -Ithird_party/glfw/include -DGLFW_INCLUDE_NONE -DIMGUI_DISABLE_DEMO_WINDOWS -DIMGUI_DISABLE_DEBUG_TOOLS -ldl -lpthread -lm
+}
+
+do_install() {
+	vbin fatrainer
+	vinstall installer/icon.png 644 usr/share/icons/hicolor/256x256/apps fatrainer.png
+	printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=FaTrainer' 'GenericName=Dying Light trainer' 'Comment=Play Dying Light with FaTrainer' 'Exec=fatrainer' 'Icon=fatrainer' 'Categories=Game;' 'Keywords=Dying Light;trainer;cheats;' 'StartupWMClass=fatrainer' > fatrainer.desktop
+	vinstall fatrainer.desktop 644 usr/share/applications
+	vlicense LICENSE
+}

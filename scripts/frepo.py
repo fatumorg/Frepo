@@ -29,7 +29,7 @@ IMAGES = {
 RECIPES = {"arch": "PKGBUILD", "void": "template", "fedora": "{pkg}.spec", "debian": "debian", "ubuntu": "debian"}
 
 ROOT = Path(__file__).resolve().parent.parent
-TAG_RE = re.compile(r"v(\d+\.\d+\.\d+)(?:-beta([1-9]\d*))?")
+TAG_RE = re.compile(r"v(\d+\.\d+(?:\.\d+)?)(?:-beta([1-9]\d*))?")
 
 
 def parse_tag(tag):

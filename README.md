@@ -12,6 +12,7 @@ Frepo is a package repo for Linux projects written by naxce. It works next to th
 | sylvaris | 1.6.0 | Modular desktop shell for Hyprland, niri and sway, built on SylStack |
 | codedesk | — | Desktop workspace for Claude Code |
 | archon | — | Linux-native archive browser and mod tool for GTA V |
+| fatrainer | 2.5 | Launcher of FaTrainer, the in-game trainer for Dying Light through Proton |
 
 ## Install
 

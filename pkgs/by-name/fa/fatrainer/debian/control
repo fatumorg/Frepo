@@ -1,0 +1,16 @@
+Source: fatrainer
+Section: games
+Priority: optional
+Maintainer: @maintainer@
+Build-Depends: debhelper-compat (= 13), libx11-dev, libxcursor-dev, libxext-dev, libxfixes-dev, libxi-dev, libxinerama-dev, libxrandr-dev, libxrender-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/fatumorg/FaTrainer
+Rules-Requires-Root: no
+
+Package: fatrainer
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, libgl1, libx11-6, libxcursor1, libxext6, libxi6, libxinerama1, libxrandr2, libxrender1, ca-certificates, curl
+Suggests: zenity | kdialog
+Description: FaTrainer launcher: in-game trainer for Dying Light through Proton
+ The FaTrainer launcher finds Dying Light in your Steam libraries, puts the
+ trainer next to the game and starts it through Proton.

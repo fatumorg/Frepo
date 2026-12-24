@@ -1,0 +1,30 @@
+pkgname=fatrainer
+pkgver=@pkgver@
+pkgrel=1
+pkgdesc="FaTrainer launcher: in-game trainer for Dying Light through Proton"
+arch=('x86_64')
+url="https://github.com/fatumorg/FaTrainer"
+license=('MIT')
+options=('!debug')
+depends=('gcc-libs' 'libgl' 'libx11' 'libxcursor' 'libxext' 'libxi' 'libxinerama' 'libxrandr' 'libxrender' 'curl')
+makedepends=('libxfixes' 'xorgproto')
+optdepends=('steam: run Dying Light' 'zenity: folder picker' 'kdialog: folder picker')
+source=("$pkgname-$pkgver.tar.gz::@url@")
+sha256sums=('@sha256@')
+
+build() {
+  cd "$srcdir/@srcdir@"
+  sed -i 's/installer_newer ? installer : ReleaseInfo{}/ReleaseInfo{}/' installer/ui.h
+  grep -q 'installer_update = ReleaseInfo{};' installer/ui.h
+  gcc -O2 -D_GLFW_X11 -D_DEFAULT_SOURCE -Ithird_party/glfw/include -c third_party/glfw/src/*.c
+  g++ -O2 -std=c++17 -o fatrainer installer/main_linux.cpp third_party/imgui/imgui*.cpp third_party/imgui/backends/imgui_impl_glfw.cpp third_party/imgui/backends/imgui_impl_opengl3.cpp *.o -Ithird_party/imgui -Isrc -Iinstaller -Ithird_party/glfw/include -DGLFW_INCLUDE_NONE -DIMGUI_DISABLE_DEMO_WINDOWS -DIMGUI_DISABLE_DEBUG_TOOLS -ldl -lpthread -lm
+}
+
+package() {
+  cd "$srcdir/@srcdir@"
+  install -Dm755 fatrainer "$pkgdir/usr/bin/fatrainer"
+  install -Dm644 installer/icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/fatrainer.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/fatrainer/LICENSE"
+  install -d "$pkgdir/usr/share/applications"
+  printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=FaTrainer' 'GenericName=Dying Light trainer' 'Comment=Play Dying Light with FaTrainer' 'Exec=fatrainer' 'Icon=fatrainer' 'Categories=Game;' 'Keywords=Dying Light;trainer;cheats;' 'StartupWMClass=fatrainer' > "$pkgdir/usr/share/applications/fatrainer.desktop"
+}

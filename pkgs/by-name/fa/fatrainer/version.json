@@ -1,0 +1,11 @@
+{
+  "repo": "fatumorg/FaTrainer",
+  "smoke": "ldd /usr/bin/fatrainer",
+  "stable": {
+    "tag": "v2.5",
+    "version": "2.5",
+    "hash": "sha256-9pReSrSpNzy2EdZFSl5NyG9EHJ+tNZELIzwLibINs7A=",
+    "sha256": "f37ffe8a6460d681cb988d4ef96bac731c6edd6a58d9bdf534c78f9bb97453d0"
+  },
+  "beta": null
+}

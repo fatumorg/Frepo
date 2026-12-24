@@ -15,7 +15,8 @@ class Rules(unittest.TestCase):
     def test_parse_tag(self):
         self.assertEqual(parse_tag("v1.7.0-beta1"), ("1.7.0", 1))
         self.assertEqual(parse_tag("v1.6.0"), ("1.6.0", None))
-        for bad in ("1.7.0", "v1.7.0-b1", "v1.7.0-beta0", "v1.7", "v1.7.0-beta", "v1.7.0.b1", "v1.7.0\n"):
+        self.assertEqual(parse_tag("v2.5"), ("2.5", None))
+        for bad in ("1.7.0", "v1.7.0-b1", "v1.7.0-beta0", "v1", "v1.7.0.1", "v1.7.0-beta", "v1.7.0.b1", "v1.7.0\n"):
             with self.assertRaises(ValueError):
                 parse_tag(bad)
 
@@ -78,7 +79,7 @@ class Bump(unittest.TestCase):
     def test_bump_rejects_bad_tag(self):
         before = self.path("fatest").read_bytes()
         with self.assertRaises(ValueError):
-            bump("fatest", "v2.1", self.fetch, self.root)
+            bump("fatest", "v2", self.fetch, self.root)
         self.assertEqual(self.path("fatest").read_bytes(), before)
 
     def test_bump_sylvaris_keeps_sylstack_when_stack_same(self):
