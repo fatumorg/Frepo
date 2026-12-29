@@ -6,10 +6,10 @@
   ],
   "smoke": "sylvaris --version",
   "stable": {
-    "tag": "v1.11.1",
-    "version": "1.11.1",
-    "hash": "sha256-9vTxCeK2Egf0tp65/Z+xrLmUvQuBC2JWpJ/VzmdDo5U=",
-    "sha256": "39d6b555edc40de2ae6fc25cbd5f7fe64b75d6abfe95e2cabd2375b712ac86b9"
+    "tag": "v1.12.0",
+    "version": "1.12.0",
+    "hash": "sha256-7pCY7WX72TI33T76Die6QS5wD5i86oyv6jA0fyQqGHw=",
+    "sha256": "c51f623af6a29e1868a0033d802880cffe7e61faba8df59deaa4fd0ff3da1644"
   },
   "beta": null
 }
